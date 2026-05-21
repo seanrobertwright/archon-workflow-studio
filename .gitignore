@@ -54,6 +54,7 @@ htmlcov/
 # --- Local Claude / agent state ---
 .claude/local/
 .claude/settings.local.json
+.claude/scheduled_tasks.lock
 .superpowers/
 
 # --- Git worktrees (isolated phase workspaces) ---

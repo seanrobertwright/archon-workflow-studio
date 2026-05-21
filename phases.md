@@ -11,6 +11,25 @@
 | Phase 8 — Editor polish (undo/redo, multi-select, copy/paste, theme picker)              | ✅      | ✅       | ✅       |
 | Phase 9 — Connected mode complete (connect, list, save)                                  | ✅      | ❌       | ❌       |
 | Phase 10 — Tests + drift CI + docs + release polish                                      | ❌      | ❌       | ❌       |
+| Phase 11 — Bundle code-splitting (standalone initial chunk <500 kB warning threshold)    | ❌      | ❌       | ❌       |
+
+## Phase 11 — planning notes
+
+Post-merge of phases 5–10, the standalone production build emits a single
+JS chunk of **1,471 kB (450 kB gzipped)**, tripping Vite's 500 kB
+chunk-size warning. Two complementary fixes:
+
+- **Dynamic-import heavy editor deps.** `@xyflow/react` (the canvas) and
+  the `@codemirror/*` family (used by `WhenSection`, body fields, and the
+  YAML preview) are only needed once a workflow is opened. Lazy-loading
+  them via `React.lazy` / `import()` at the `WorkflowBuilder` boundary
+  should remove ~half the bundle from the initial route.
+- **`build.rollupOptions.output.manualChunks`** to split vendor chunks
+  for React, `@xyflow/react`, and `@codemirror/*` so they cache
+  independently across deploys.
+
+Success criteria: initial JS chunk under 500 kB (Vite warning silenced),
+no regression in standalone tests, dev server start time unchanged.
 
 ## Phase 4 — completion notes
 
