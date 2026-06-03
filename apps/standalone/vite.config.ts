@@ -9,6 +9,7 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), tailwind()],
     server: {
       port: 5173,
+      strictPort: true,
       proxy: {
         '/api': {
           target: archonUrl,
