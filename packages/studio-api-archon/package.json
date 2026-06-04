@@ -1,6 +1,7 @@
 {
   "name": "@archon-studio/api-archon",
   "version": "0.9.0",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "exports": {

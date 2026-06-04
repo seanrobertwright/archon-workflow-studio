@@ -1,7 +1,8 @@
 {
   "name": "archon-workflow-studio",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.9.0",
+  "license": "MIT",
   "description": "Visual workflow builder for Archon — standalone for the Dynamous community, drop-in for Archon's web package.",
   "type": "module",
   "engines": {
